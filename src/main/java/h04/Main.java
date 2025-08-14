@@ -1,5 +1,14 @@
 package h04;
 
+import fopbot.Robot;
+import fopbot.World;
+import h04.robot.MoveableRobot;
+import h04.robot.RobotMover;
+import h04.selection.KeyboardFieldSelector;
+import h04.selection.MouseFieldSelector;
+import h04.strategy.MoveByTeleport;
+import h04.strategy.MoveByWalk;
+
 import static org.tudalgo.algoutils.student.Student.crash;
 
 /**
@@ -12,16 +21,35 @@ public class Main {
      * @param args program arguments, currently ignored
      */
     public static void main(String[] args) {
-        System.out.println("Hello World!");
-//        main01();
-//        main02();
+        World.setVisible(true);
+        main01();
+        main02();
     }
+
 
     public static void main01() {
-        crash();
+        MouseFieldSelector mouseFieldSelector = new MouseFieldSelector();
+        MoveByWalk moveByWalk = new MoveByWalk();
+        RobotMover robotMover = new RobotMover(moveByWalk);
+        mouseFieldSelector.setFieldSelectionListener(robotMover);
+
+        Robot robot1 = new Robot(1,1);
+        Robot robot2 = new Robot(2,2);
+        Robot robot3 = new Robot(3,3);
+
+        robotMover.addRobot(robot1);
+        robotMover.addRobot(robot2);
+        robotMover.addRobot(robot3);
+
     }
 
+
     public static void main02() {
-        crash();
+        KeyboardFieldSelector keyboardFieldSelector = new KeyboardFieldSelector();
+        MoveByTeleport moveByTeleport = new MoveByTeleport();
+        MoveableRobot moveableRobot = new MoveableRobot(moveByTeleport);
+
+        keyboardFieldSelector.setFieldSelectionListener(moveableRobot);
+
     }
 }
